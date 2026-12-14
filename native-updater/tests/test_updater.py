@@ -250,3 +250,13 @@ class UpdaterTest(unittest.TestCase):
 
     def test_private_config_mode(self):
         self.assertEqual(stat.S_IMODE((self.support / 'config.json').stat().st_mode), 0o600)
+
+
+class ReleaseCompatibilityTest(unittest.TestCase):
+    def test_extension_files_pass_installed_helper_whitelist(self):
+        root = Path(__file__).parents[2] / 'extension'
+        files = [p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and p.name != '.DS_Store']
+        self.assertTrue(files)
+        self.assertEqual([name for name in files if not u.managed_file(name)], [])
+        dirs = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_dir()}
+        self.assertTrue(dirs <= {'icons'}, dirs)
