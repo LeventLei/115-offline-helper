@@ -1034,3 +1034,335 @@ body.dark-theme .push115-modal { background: var(--c-card); }
 
 .push115-checkbox { accent-color: var(--c-brand); }
 body.dark-theme .push115-checkbox { color-scheme: dark; }
+
+/* ===== 字体排版：参考 Hermes 风格，Oswald 标题 + Mona Sans 正文 + 等宽元信息 ===== */
+@font-face {
+  font-family: "Oswald";
+  src: url("fonts/Oswald-latin.woff2") format("woff2");
+  font-weight: 200 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("fonts/MonaSans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  --font-display: "Oswald", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: "Mona Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-meta: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-body);
+  font-feature-settings: "tnum" 1;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.push115-header,
+body.dark-theme .push115-header {
+  padding: 16px 18px 14px;
+}
+
+.push115-header-title,
+body.dark-theme .push115-header-title {
+  gap: 12px;
+  align-items: center;
+}
+
+.push115-header-title img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.push115-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+#push115-title-text {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--c-text);
+}
+
+.push115-header-sub {
+  font-family: var(--font-meta);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--c-muted);
+}
+
+.push115-tab,
+body.dark-theme .push115-tab {
+  font-size: 13px;
+  letter-spacing: -0.005em;
+}
+
+.push115-label,
+body.dark-theme .push115-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.push115-hint,
+body.dark-theme .push115-hint {
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.push115-btn {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.push115-btn,
+body.dark-theme .push115-btn {
+  min-height: 32px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.push115-btn-primary,
+body.dark-theme .push115-btn-primary {
+  min-height: 34px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.push115-btn-primary.push115-section-action {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  padding: 6px 18px;
+  border-radius: 999px;
+  gap: 6px;
+}
+
+.push115-btn-primary.push115-section-action::after {
+  content: "\2192";
+  font-family: var(--font-meta);
+  font-weight: 400;
+}
+
+.push115-home-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 2px;
+}
+
+.push115-home-actions .push115-btn,
+body.dark-theme .push115-home-actions .push115-btn {
+  width: auto;
+  min-height: 30px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.push115-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.push115-btn-row .push115-btn,
+body.dark-theme .push115-btn-row .push115-btn {
+  width: auto;
+  min-height: 30px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.push115-home-actions .push115-btn-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.push115-textarea,
+.push115-links-input {
+  font-family: var(--font-meta);
+  font-size: 12px;
+}
+
+/* ===== 叶影草地背景：仅在 leaf-bg.js 成功启用 WebGL 后生效 ===== */
+#leaf-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+body.leaf-bg {
+  --leaf-glass: rgba(252, 251, 245, 0.86);
+  --leaf-glass-soft: rgba(252, 251, 245, 0.62);
+  --leaf-field: rgba(255, 255, 250, 0.92);
+  --leaf-veil: rgba(250, 251, 244, 0.2);
+  --leaf-top: rgba(250, 251, 244, 0.92);
+  --leaf-shadow: rgba(50, 70, 30, 0.45);
+  --leaf-blur: blur(14px) saturate(1.1);
+  --c-border: rgba(60, 80, 40, 0.1);
+  --c-border-strong: rgba(60, 80, 40, 0.18);
+  --c-neutral: rgba(240, 240, 228, 0.9);
+  --c-text: #22301f;
+  --c-text-2: #3a4636;
+  --c-muted: #7a8373;
+  --c-brand: #3f7d4e;
+  --c-brand-hover: #356b42;
+  --c-ring: rgba(63, 125, 78, 0.3);
+  background: #b5caa6;
+}
+
+body.leaf-bg.dark-theme {
+  --leaf-glass: rgba(28, 31, 27, 0.84);
+  --leaf-glass-soft: rgba(28, 31, 27, 0.6);
+  --leaf-field: rgba(22, 25, 21, 0.9);
+  --leaf-veil: rgba(14, 18, 14, 0.18);
+  --leaf-top: rgba(16, 20, 16, 0.92);
+  --leaf-shadow: rgba(0, 0, 0, 0.6);
+  --c-border: rgba(220, 240, 210, 0.08);
+  --c-border-strong: rgba(220, 240, 210, 0.16);
+  --c-neutral: rgba(44, 50, 42, 0.9);
+  --c-text: #e7ece2;
+  --c-text-2: #cfd6c9;
+  --c-muted: #8f998a;
+  --c-brand: #4f9a62;
+  --c-brand-hover: #5eae72;
+  --c-ring: rgba(79, 154, 98, 0.4);
+  background: #121a14;
+}
+
+body.leaf-bg::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--leaf-top) 0, var(--leaf-top) 62px, transparent 150px),
+    var(--leaf-veil);
+}
+
+body.leaf-bg .push115-panel {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+body.leaf-bg .push115-header,
+body.leaf-bg.dark-theme .push115-header {
+  background: transparent;
+}
+
+body.leaf-bg .push115-tabs,
+body.leaf-bg.dark-theme .push115-tabs {
+  background: var(--leaf-glass-soft);
+  box-shadow: inset 0 0 0 0.5px var(--c-border);
+  -webkit-backdrop-filter: var(--leaf-blur);
+  backdrop-filter: var(--leaf-blur);
+}
+
+body.leaf-bg .push115-tab.active,
+body.leaf-bg.dark-theme .push115-tab.active {
+  background: var(--leaf-field);
+}
+
+body.leaf-bg .push115-content,
+body.leaf-bg.dark-theme .push115-content {
+  background: transparent;
+  border-top-color: transparent;
+}
+
+body.leaf-bg .push115-content::-webkit-scrollbar-thumb {
+  border-color: transparent;
+  background-clip: padding-box;
+}
+
+body.leaf-bg .push115-card,
+body.leaf-bg.dark-theme .push115-card,
+body.leaf-bg .push115-processing-options,
+body.leaf-bg.dark-theme .push115-processing-options,
+body.leaf-bg .push115-progress {
+  background-color: var(--leaf-glass);
+  border-color: var(--c-border);
+  -webkit-backdrop-filter: var(--leaf-blur);
+  backdrop-filter: var(--leaf-blur);
+  box-shadow: 0 1px 2px rgba(50, 70, 30, 0.08), 0 10px 28px -18px var(--leaf-shadow);
+}
+
+body.leaf-bg .push115-input,
+body.leaf-bg .push115-select,
+body.leaf-bg .push115-textarea,
+body.leaf-bg .push115-path-select-wrapper,
+body.leaf-bg .push115-btn-secondary,
+body.leaf-bg.dark-theme .push115-input,
+body.leaf-bg.dark-theme .push115-select,
+body.leaf-bg.dark-theme .push115-textarea,
+body.leaf-bg.dark-theme .push115-path-select-wrapper,
+body.leaf-bg.dark-theme .push115-btn-secondary {
+  background-color: var(--leaf-field);
+  border-color: var(--c-border-strong);
+}
+
+body.leaf-bg .push115-btn-primary,
+body.leaf-bg.dark-theme .push115-btn-primary {
+  background: var(--c-brand);
+  box-shadow: 0 1px 2px rgba(30, 60, 30, 0.14), 0 6px 14px -8px rgba(63, 125, 78, 0.55);
+}
+
+body.leaf-bg .push115-btn-primary:hover:not(:disabled),
+body.leaf-bg.dark-theme .push115-btn-primary:hover:not(:disabled) {
+  background: var(--c-brand-hover);
+}
+
+body.leaf-bg .push115-progress {
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+body.leaf-bg .push115-progress.hidden {
+  display: none;
+}
+
+body.leaf-bg .push115-progress-bar {
+  background: var(--c-brand);
+}
+
+body.leaf-bg .push115-status {
+  -webkit-backdrop-filter: var(--leaf-blur);
+  backdrop-filter: var(--leaf-blur);
+}
+
+body.leaf-bg .push115-status.success { background: linear-gradient(rgba(52, 199, 89, 0.14), rgba(52, 199, 89, 0.14)), var(--leaf-glass); }
+body.leaf-bg .push115-status.error { background: linear-gradient(rgba(255, 59, 48, 0.14), rgba(255, 59, 48, 0.14)), var(--leaf-glass); }
+body.leaf-bg .push115-status.info { background: linear-gradient(rgba(63, 125, 78, 0.14), rgba(63, 125, 78, 0.14)), var(--leaf-glass); }
+
+body.leaf-bg .push115-links-input,
+body.leaf-bg.dark-theme .push115-links-input {
+  background: linear-gradient(90deg, #3f7d4e, #8fb85a 55%, #e2c766) bottom / 100% 2px no-repeat, var(--leaf-field);
+}
+
