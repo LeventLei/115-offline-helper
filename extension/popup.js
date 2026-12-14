@@ -33,7 +33,8 @@ const DEFAULT_CONFIG = {
 
 const I18N_STRINGS = {
 	'zh-CN': {
-		panel_title: '115离线助手',
+		panel_title: '115 Offline',
+		panel_subtitle: '// 离线助手 · LEVENT',
 		tab_home: '主页',
 		tab_settings: '设置',
 		save_path_label: '默认保存目录:',
@@ -75,7 +76,8 @@ const I18N_STRINGS = {
 		auto_detect_hint: '在所有网页上自动检测 magnet/ed2k 链接（需要额外权限）',
 	},
 	'en-US': {
-		panel_title: '115 Offline Helper',
+		panel_title: '115 Offline',
+		panel_subtitle: '// OFFLINE HELPER · LEVENT',
 		tab_home: 'Home',
 		tab_settings: 'Settings',
 		save_path_label: 'Default Save Directory:',
@@ -188,6 +190,7 @@ function applyLocale() {
 		option.textContent = t(`theme_${option.value}`)
 	}
 	document.getElementById('push115-title-text').textContent = t('panel_title')
+	document.getElementById('push115-title-sub').textContent = t('panel_subtitle')
 	document.querySelector('[data-tab="home"]').textContent = t('tab_home')
 	document.querySelector('[data-tab="settings"]').textContent = t('tab_settings')
 	document.getElementById('label-save-path').textContent = t('save_path_label')
