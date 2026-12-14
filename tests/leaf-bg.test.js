@@ -41,12 +41,12 @@ test('叶影背景不访问网络、存储或扩展接口', () => {
   for (const api of ['fetch(', 'XMLHttpRequest', 'chrome.', 'localStorage', 'import(', 'eval(']) assert.ok(!src.includes(api), api)
 })
 
-test('本地字体随附OFL许可证且不远程加载', () => {
-  const css = read('popup.css')
-  for (const name of ['Oswald', 'MonaSans']) {
-    assert.ok(fs.existsSync(path.join(__dirname, '../extension/fonts', `${name}-latin.woff2`)), name)
-    assert.match(read(`fonts/${name}-OFL.txt`), /SIL Open Font License/)
-  }
+test('字体内嵌于fonts.css并附OFL许可证且不远程加载', () => {
+  const fonts = read('fonts.css')
+  assert.equal((fonts.match(/SIL Open Font License/g) || []).length >= 2, true)
+  for (const fam of ['Oswald', 'Mona Sans']) assert.match(fonts, new RegExp(`font-family: "${fam}";\\n  src: url\\("data:font/woff2;base64,`))
+  const css = read('popup.css') + fonts
   assert.doesNotMatch(css, /url\(["']?https?:/)
   assert.doesNotMatch(css, /Aeonik/)
+  assert.ok(!fs.existsSync(path.join(__dirname, '../extension/fonts')))
 })

@@ -1036,22 +1036,6 @@ body.dark-theme .push115-modal { background: var(--c-card); }
 body.dark-theme .push115-checkbox { color-scheme: dark; }
 
 /* ===== 字体排版：参考 Hermes 风格，Oswald 标题 + Mona Sans 正文 + 等宽元信息 ===== */
-@font-face {
-  font-family: "Oswald";
-  src: url("fonts/Oswald-latin.woff2") format("woff2");
-  font-weight: 200 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Mona Sans";
-  src: url("fonts/MonaSans-latin.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 body {
   --font-display: "Oswald", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-body: "Mona Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
